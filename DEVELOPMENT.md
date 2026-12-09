@@ -1,7 +1,7 @@
 # SYNORA — Development / memoria di progetto
 
 Ultimo checkpoint: 9 dicembre 2026, dopo il test su iPhone.
-Versione del gioco: **0.10.1** (test su iPhone da eseguire).
+Versione del gioco: **0.10.2** (test su iPhone da eseguire).
 Commit di riferimento della 0.9.3 prima della correzione audio: [b2193e32](https://github.com/Diomandeee03/synora/commit/b2193e32acfe51ddb244d57776af27c16eef4095).
 Repository: [Diomandeee03/synora](https://github.com/Diomandeee03/synora), branch main.
 Build web: https://diomandeee03.github.io/synora/
@@ -72,7 +72,7 @@ Le versioni precedenti a 0.6.4 sono ricostruite dalle conversazioni; dalla 0.6.5
 Cronologia completa del codice: https://github.com/Diomandeee03/synora/commits/main/
 
 ## 7. Checkpoint e prossimi passi
-**Ripartire da 0.10.1.** Il logo e il loop originale sono confermati sul telefono; testare la nuova traccia e il ciclo audio.
+**Ripartire da 0.10.2.** Il logo e il loop originale sono confermati sul telefono; testare la nuova traccia e il ciclo audio.
 - [x] Logo corretto confermato dall'utente con screenshot della 0.9.3 (livello 37).
 - [x] Loop WAV 0.9.3 impercettibile secondo l'utente.
 - [ ] Verificare 0.9.4: attenuazione fruscio, partenza rapida dopo primo tocco, stop in background, tutti i pulsanti, volume indipendente e loop senza stacco.
@@ -119,3 +119,10 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 - Commit 658985f9 su main: livello 20 senza membrana compatta superflua, livello 21 con diversa rete biforcata, rotazioni e membrana compatta che impedisce spostamento verso destra. Cellula mobile ricolorata a livello canvas (filtro sulla texture originale, non nuovo asset indipendente), niente anello; selezione più luminosa; destinazioni con sagoma fantasma pulsante. Membrana compatta desaturata/scurita senza X; perforabile invariata. Test visivo iPhone necessario, soprattutto supporto Canvas filter.
 - Aiuto: appare dopo 45 secondi trascorsi nel livello oppure 16 mosse o due avvii falliti; soglie euristiche, non misura esatta dello stallo. Mostra una mossa alla volta senza eseguirla: ricerca in ampiezza per riportare cellule mobili alle posizioni di una soluzione nota, poi rotazioni; limite 30.000 stati; può non trovare suggerimenti per configurazioni arbitrarie. Nessun timer penalizzante. Test automatico sintassi e risoluzione tramite suggerimenti di 1.000 puzzle iniziali (200 livelli × 5 seed), 27.877 mosse complessive. Non prova tutti gli stati intermedi possibili né comportamento su telefono.
 - Audio e salvataggi non modificati. Interruttori e membrane reattive rinviati al prossimo aggiornamento gameplay; prima verificare 0.10.1. Ripristino 0.10.0 da 15b6f6c7.
+
+## 14. Checkpoint 0.10.2 — correzioni iPhone (9 dicembre 2026)
+- Feedback screenshot 0.10.1: sagome e cellule deformate, mobile indistinguibile, muro superfluo, istruzioni ripetitive, ritorno bip al cambio finestra.
+- Commit 8e4e4d0c su main. Rendering: celle quadrate 76×76 nel mondo, camera con scala uniforme, texture disegnate conservando il rapporto dimensionale originale; nuova cellula mobile turchese disegnata in Canvas con membrana lobata e nucleo distinto, senza filtro cromatico Canvas (non affidabile su iPhone), senza cerchi; destinazioni con piccolo rombo luminoso e alone, senza sagoma deformata. Il nuovo disegno è procedurale, non una nuova texture fotografica. Membrana compatta oscurata senza filtro.
+- Livelli 20–22 riprogettati senza muri: 20 spostamento semplice, 21 biforcazione, 22 percorso ramificato più articolato; membrane perforabili e doppio nucleo conservati negli altri livelli esistenti. Spiegazione mobile soltanto nel livello 20; tutorial iniziale preservato, istruzioni ripetitive rimosse dagli altri livelli, messaggi di esito e aiuto rimangono.
+- Audio: click UI esclusi da navigazione fra schermate, selezione livelli e impostazioni; richiedere interazione pointer reale recente; blocco effetti per 350 ms dopo ritorno in foreground; effetti flusso e musica conservati. Causa esatta del bip non confermata, prova iPhone necessaria.
+- Test: sintassi JS e risoluzione tramite aiuto di 1.000 puzzle (200 livelli × 5 seed), 27.845 mosse. Non eseguito test visivo/audio su dispositivo reale; non garantisce assenza di regressioni. Salvataggi invariati. Ripristino 0.10.1 da 658985f9. Prossimo passo: test iPhone 20–22, livello superiore, aiuto e navigazione audio prima di nuove meccaniche.
