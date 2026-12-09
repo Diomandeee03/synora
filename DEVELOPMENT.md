@@ -1,7 +1,7 @@
 # SYNORA — Development / memoria di progetto
 
 Ultimo checkpoint: 9 dicembre 2026, dopo il test su iPhone.
-Versione del gioco: **0.9.4** (test su iPhone da eseguire).
+Versione del gioco: **0.9.6** (test su iPhone da eseguire).
 Commit di riferimento della 0.9.3 prima della correzione audio: [b2193e32](https://github.com/Diomandeee03/synora/commit/b2193e32acfe51ddb244d57776af27c16eef4095).
 Repository: [Diomandeee03/synora](https://github.com/Diomandeee03/synora), branch main.
 Build web: https://diomandeee03.github.io/synora/
@@ -72,7 +72,7 @@ Le versioni precedenti a 0.6.4 sono ricostruite dalle conversazioni; dalla 0.6.5
 Cronologia completa del codice: https://github.com/Diomandeee03/synora/commits/main/
 
 ## 7. Checkpoint e prossimi passi
-**Ripartire da 0.9.4.** Il logo e il loop originale sono confermati sul telefono; testare la nuova traccia e il ciclo audio.
+**Ripartire da 0.9.6.** Il logo e il loop originale sono confermati sul telefono; testare la nuova traccia e il ciclo audio.
 - [x] Logo corretto confermato dall'utente con screenshot della 0.9.3 (livello 37).
 - [x] Loop WAV 0.9.3 impercettibile secondo l'utente.
 - [ ] Verificare 0.9.4: attenuazione fruscio, partenza rapida dopo primo tocco, stop in background, tutti i pulsanti, volume indipendente e loop senza stacco.
@@ -94,3 +94,7 @@ I punti non confermati restano aperti, anche se il sorgente contiene una relativ
 
 ## 9. Checkpoint 0.9.5 (9 dicembre 2026)
 Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala attesa primo tocco e bip navigazione. Rimosso fallback oscillatore UI, esclusi fire/reset dal click UI, aggiunto toggle effetti persistente synoraEffectsEnabled (default on), tentativo resume musica all'avvio con fallback gesto. Suoni di gameplay mantenuti quando attivi. Asset e progressi invariati. Test runtime iOS ancora da fare; autoplay può essere bloccato dal sistema. Origine del bip non confermata mediante ascolto.
+
+## 10. Checkpoint 0.9.6 (9 dicembre 2026)
+- Test utente 0.9.5: bip al cambio schermata risolto; musica ancora subordinata al primo tocco su iPhone. Traccia pulita approvata. Il blocco autoplay Web Audio su avvio a freddo della PWA resta un limite del browser; mantenere fallback al primo gesto e valutare avvio nativo in futuro.
+- 0.9.6, commit c1579721: rimossi toggle effetti sonori e vibrazione dalle impostazioni, disattivata vibrazione, volume effetti unico controllo (0 = silenzio); il vecchio toggle non viene più letto. Volume musica indipendente, progressi, grafica e comportamento audio di 0.9.5 mantenuti. Sintassi JS verificata tramite compilazione; test iPhone della nuova versione ancora da fare.
