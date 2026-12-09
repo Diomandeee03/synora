@@ -1,7 +1,7 @@
 # SYNORA — Development / memoria di progetto
 
 Ultimo checkpoint: 9 dicembre 2026, dopo il test su iPhone.
-Versione del gioco: **0.9.6** (test su iPhone da eseguire).
+Versione del gioco: **0.10.0** (test su iPhone da eseguire).
 Commit di riferimento della 0.9.3 prima della correzione audio: [b2193e32](https://github.com/Diomandeee03/synora/commit/b2193e32acfe51ddb244d57776af27c16eef4095).
 Repository: [Diomandeee03/synora](https://github.com/Diomandeee03/synora), branch main.
 Build web: https://diomandeee03.github.io/synora/
@@ -72,7 +72,7 @@ Le versioni precedenti a 0.6.4 sono ricostruite dalle conversazioni; dalla 0.6.5
 Cronologia completa del codice: https://github.com/Diomandeee03/synora/commits/main/
 
 ## 7. Checkpoint e prossimi passi
-**Ripartire da 0.9.6.** Il logo e il loop originale sono confermati sul telefono; testare la nuova traccia e il ciclo audio.
+**Ripartire da 0.10.0.** Il logo e il loop originale sono confermati sul telefono; testare la nuova traccia e il ciclo audio.
 - [x] Logo corretto confermato dall'utente con screenshot della 0.9.3 (livello 37).
 - [x] Loop WAV 0.9.3 impercettibile secondo l'utente.
 - [ ] Verificare 0.9.4: attenuazione fruscio, partenza rapida dopo primo tocco, stop in background, tutti i pulsanti, volume indipendente e loop senza stacco.
@@ -106,3 +106,10 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 - Progressione a onde: dimostrazione semplice della nuova regola, esercizio, combinazioni con regole precedenti, sfida speciale ogni dieci livelli, breve recupero. Fasce indicative: 1–10 basi, 11–25 prime combinazioni, 26–50 nuove meccaniche, 51–100 interazioni, 101–200 puzzle avanzati. Evitare tutorial iniziale sovraccarico; introdurre nuove regole nel corso del gioco. Mantenere tutte le cellule obbligatorie, assenza di timer/vite, leggibilità mobile, progressi salvati e meccaniche già approvate.
 - Idee da conservare per espansioni future (non implementate né assegnate definitivamente): cellule mutanti, memoria, inibitrici, speculari, unidirezionali, attivazioni sequenziali e mappe dinamiche più complesse; progressione oltre 200. Evitare di esaurire tutte le idee nei primi 200 livelli.
 - Prossimo passo: progettare e prototipare cellule mobili, con indicazione visiva e livelli dimostrativi; verificare solvibilità e compatibilità dei salvataggi prima di integrare nel generatore. Nessun cambiamento al codice in questo checkpoint.
+
+## 12. Checkpoint 0.10.0 — cellule mobili e membrane (9 dicembre 2026)
+- Commit gioco 15b6f6c7, pubblicato su main su richiesta utente; ripristino possibile da c1579721 (0.9.6).
+- Utente richiede che ogni meccanica abbia utilità strategica; muro da evolvere in membrane impermeabili, perforabili, poi reattive e selettive. Prime due implementate: impermeabile blocca energia e spostamento, perforabile conserva la perforazione con doppio nucleo e il requisito preesistente di attraversamento. Membrana impermeabile presente nei due livelli dimostrativi, ruolo strategico avanzato da migliorare; reattive/selettive non implementate.
+- Cellula mobile: anello tratteggiato verde acqua; primo tocco seleziona, secondo ruota; tocco su anello libero adiacente sposta; niente sovrapposizioni o salto di celle. Inquadratura intera griglia nei livelli mobili per consentire spostamenti ai bordi. Livelli 20–21 dimostrativi, poi introduzione deterministica su due livelli su tre se possibile, fino a 1/2/3 cellule (soglie 50 e 100). Livelli 1–19 e tutorial iniziale invariati. Progressi e audio invariati; layout dei livelli 20+ può cambiare anche se già sbloccati.
+- Test: compilazione di tutti gli script JS; simulazione dei 200 livelli con 5 seed (0,1,123,98765,4294967295), 1000 puzzle risolti riproducendo spostamenti e rotazioni, 609 con cellule mobili. Nessuno già risolto all'apertura. Non prova unicità soluzione, bilanciamento, necessità di ogni singolo spostamento o compatibilità runtime iOS. Test reali grafica, input, audio e salvataggi ancora da fare. Nessuna garanzia assoluta di assenza bug.
+- Prossimo passo: test su iPhone dei livelli 20,21 e del livello corrente; valutare UX dello spostamento e significato delle membrane prima di passare a interruttori.
