@@ -1,0 +1,83 @@
+# SYNORA — Development / memoria di progetto
+
+Ultimo checkpoint: 9 dicembre 2026, ore 21:34 CET.
+Versione del gioco verificata nel sorgente: **0.9.3**.
+Ultimo commit del gioco prima di questo documento: [b2193e32](https://github.com/Diomandeee03/synora/commit/b2193e32acfe51ddb244d57776af27c16eef4095).
+Repository: [Diomandeee03/synora](https://github.com/Diomandeee03/synora), branch main.
+Build web: https://diomandeee03.github.io/synora/
+
+## 1. Come riprendere il lavoro in una nuova chat
+
+Leggere questo documento e verificare HEAD, sorgente e ultimi commit prima di proporre modifiche. Questo è il riferimento persistente del progetto, non una trascrizione integrale delle chat. Il codice e la cronologia Git documentano ciò che è implementato; qui si conservano anche motivazioni, preferenze, decisioni e verifiche mancanti. Se c'è conflitto, distinguere stato tecnico da desiderio dell'utente, senza cancellare una decisione approvata. Non ricominciare il gioco da zero.
+
+A ogni modifica significativa, aggiornare contestualmente questo file: versione e commit del gioco, modifiche, feedback dell'utente, decisioni approvate/rifiutate, problemi aperti, test eseguiti o mancanti, prossimo passo. Conservare le decisioni precedenti nella cronologia; se superate, marcarle come tali. Non dichiarare una funzione testata su iPhone senza un test reale. Per risparmiare contesto, leggere solo le sezioni di codice necessarie e non riportare asset base64 o sorgente intero in chat.
+
+## 2. Visione e vincoli
+- Nome: SYNORA: Neural Flow. Slogan: Everything is connected.
+- Puzzle casual di connessioni neuronali/cellulari, senza storia; partite brevi (circa 30 secondi–5 minuti), verticale, giocabile con una mano.
+- Obiettivo sviluppo a costo zero, gioco gratuito, Android poi iOS; prototipo web/PWA per test, già provato su iPhone in versioni precedenti. Obiettivo offline e dimensione finale <30 MB (da misurare, non garantito).
+- Italiano e inglese iniziali; il codice attuale contiene anche spagnolo, francese, tedesco, portoghese.
+- Niente timer, vite, record come obiettivo principale, tentativi limitati o game over permanente. Progressione salvata e possibilità di rigiocare i livelli già sbloccati.
+- L'utente preferisce una progressione idealmente infinita: l'implementazione attuale si ferma a 200 livelli. Non mostrare “/200”, totale o barra di avanzamento; mostrare il livello corrente. Estensione oltre 200 da progettare.
+- Eventuali annunci/acquisti in-app sono opzioni, non implementazioni approvate né priorità. Non aggiungerli senza decisione esplicita.
+- Qualità visiva organica/microscopica, non astratta o a griglia evidente; mantenere leggibilità e fluidità mobile.
+
+## 3. Gameplay e interfaccia
+- Toccare le cellule ruotabili di 90° per costruire il percorso. Premere Avvia per propagare il flusso. Il terminale luminoso indica l'uscita.
+- La vittoria richiede di attivare tutte le cellule utilizzabili e raggiungere tutti i nodi finali: non basta un singolo percorso verde-dorato. Le pareti sono ostacoli, non nodi da attivare.
+- Sorgente verde, destinazione dorata, cellule comuni viola, cellula a doppio nucleo che attraversa una parete nella direzione indicata, bivio che divide il flusso, gruppi dello stesso colore che ruotano insieme, portale circolare ricevente con uscita orientabile, incroci che richiedono entrambi i flussi rettilinei.
+- Collegamenti organici animati, impulso luminoso lungo la rete, animazioni di rotazione e feedback audio specifici. Evitare sostituzioni brusche delle texture; parete che si apre progressivamente per lo scivolo.
+- Tutorial obbligatorio in sette tappe per spiegare le meccaniche prima del gioco. Lucchetti visibili, selezione livelli sbloccati, riprova e menu; avanzamento automatico dopo animazione di vittoria.
+- UI pulita e immersiva, griglia invisibile, campo più ampio. Inizialmente si voleva consentire pan solo sui livelli grandi con indicazione iniziale che sparisce al tocco; dopo varie iterazioni la 0.7.7 ha disattivato pan e zoom e inquadrato l'intera mappa. Il codice 0.9.3 ha canPan=false; non riattivare automaticamente. La vittoria deve mostrare tutta la rete collegata, senza zoom eccessivo, ritagli o cellula doppia fuori schermo.
+- Su iOS non selezionare testo, immagini o cellule con pressione prolungata; evitare menu contestuale e zoom nativi durante il gioco.
+
+## 4. Identità visiva e sonora
+- Sfondo nebulosa microscopica animata e leggermente sfocata, centrata su schermo verticale; non deve distrarre dalle cellule. Niente zone nere vuote evidenti. Lilla scuro sfumato in sostituzione del nero, leggermente scurito nella 0.8.8: risultato approvato dall'utente.
+- Il loop deve essere impercettibile e continuo. Attuale implementazione: background-loop.webp animato, senza dipendenza dall'autoplay video mobile; fallback statico/riduzione movimento. background.mp4 resta nel repository come asset precedente. Test di continuità visiva da ripetere su dispositivi reali.
+- Logo: scritta SYNORA ispirata alle cellule e ai collegamenti neuronali, non semplice font generico. Sono state valutate più varianti; la variante successiva approvata dall'utente è stata integrata in 0.9.0. Asset synora-logo.webp; sottotitolo NEURAL FLOW. Non sostituire senza confronto/approvazione.
+- Colonna sonora originale Neural Drift, creata per il gioco per non dipendere dalla traccia di riferimento esterna. Il WAV presente si chiama synora-original-loop.wav, 8.467.244 byte. Il precedente MP3 synora-original-preview.mp3 è stato eliminato dopo il caricamento del WAV.
+- 0.9.3 usa Web Audio AudioBufferSourceNode in loop sull'intero buffer WAV; avvio alla prima interazione (restrizione browser), volume musica indipendente (default 25%), pausa in background e ripresa, volume persistente. Il WAV evita il padding MP3, ma la continuità udibile e il caricamento su iPhone devono ancora essere confermati.
+- Non presumere diritti di riutilizzo della musica esterna di riferimento o degli altri asset: verificare provenienza e licenze prima della distribuzione. Non reintrodurre la traccia esterna come predefinita. Il nome Neural Drift è il nome di lavoro del brano originale, non una prova di licenza.
+
+## 5. Stato tecnico (verificato su GitHub)
+- index.html: HTML/CSS/JavaScript, canvas per grafica cellulare, immagini incorporate e asset esterni. Circa 1,97 MB; titolo SYNORA: Neural Flow — 0.9.3.
+- Il generatore usa seed deterministico per livello e seed del giocatore; conserva compatibilità con progressioni precedenti. Griglie di dimensioni variabili, sfide ogni dieci livelli, limite attuale 200.
+- Salvataggi localStorage: chainProgression (highest, playerSeed, legacyThrough, curriculum, volume, vibration, lang), synoraTutorial (step/done), synoraMusicVolume, chiave storica chainSound. Preservare compatibilità; evitare di azzerare progressi con aggiornamenti.
+- manifest.webmanifest, icon-180.png, icon-192.png, icon-512.png per installazione PWA.
+- sw.js: cache synora-web, navigazione network-first con copia index.html come fallback; gli asset esterni non vengono precacheati esplicitamente. Offline completo (in particolare musica e sfondo) non è ancora garantito.
+- Asset presenti: background-loop.webp (1,96 MB), background.mp4 (1,84 MB), synora-logo.webp (75 KB), synora-original-loop.wav (8,47 MB).
+- L'ultima versione ha riferimenti ./synora-logo.webp?v=090 e ./synora-original-loop.wav?v=093. Verificati in sorgente e file presenti sul branch; non equivale a verifica riproduzione sul dispositivo.
+- Repository pubblico: non inserire credenziali, dati personali, chat integrali o altri contenuti estranei.
+
+## 6. Cronologia sintetica
+Le versioni precedenti a 0.6.4 sono ricostruite dalle conversazioni; dalla 0.6.5 in avanti i titoli dei commit GitHub confermano le principali modifiche.
+
+| Versione | Risultato |
+| --- | --- |
+| 0.5.8 | Prototipo stabile: meccaniche, grafica, texture, rotazioni, collegamenti, animazioni, audio approvati nelle chat. |
+| 0.6.4 | Build GitHub Pages funzionante su iPhone secondo il test riportato. |
+| 0.6.5–0.6.7 | Illuminazione microscopica, membrane stabili, sorgente e uscita portale più chiare. |
+| 0.6.8–0.6.9 | Tutorial obbligatorio 7 tappe, lucchetti e regola tutte le cellule. |
+| 0.7.0–0.7.3 | Campo immersivo, sperimentazione pan/zoom, limiti e isolamento gesti iOS. |
+| 0.7.4–0.7.6 | Camera adattiva, hint esplorazione, panoramica vittoria, limiti zoom. |
+| 0.7.7 | Inquadratura completa fissa, pan e zoom disabilitati. |
+| 0.8.0–0.8.2 | Sfondo microscopico e video/fallback, nube più visibile e centrata. |
+| 0.8.3–0.8.4 | Blocco selezione/long press iOS, correzioni URL e visibilità video. |
+| 0.8.5–0.8.8 | WebP animato, centratura verticale, sostituzione nero con lilla e scurimento finale approvato. |
+| 0.8.9–0.9.0 | Wordmark, logo cellulare e motore musica con volume indipendente. |
+| 0.9.1–0.9.2 | Passaggio a Neural Drift, MP3 provvisorio per asset disponibile. |
+| 0.9.3 | WAV lossless in loop: b2193e32, 9 dicembre 2026. |
+
+Cronologia completa del codice: https://github.com/Diomandeee03/synora/commits/main/
+
+## 7. Checkpoint e prossimi passi
+**Ripartire da 0.9.3, non dalla 0.8.4 né dalla 0.9.2.** Logo e WAV risultano presenti e collegati nel codice; non occorre ricaricarli per ora.
+- [ ] Confermare sul telefono che la build pubblicata riporti 0.9.3 e il logo corretto.
+- [ ] Verificare musica alla prima interazione, volume indipendente, loop senza stacco, pausa/ripresa in background.
+- [ ] Verificare leggibilità dello sfondo lilla e continuità dell'animazione.
+- [ ] Test di regressione: tutorial, salvataggi, lucchetti, selezione livelli, tutte le cellule obbligatorie, rotazione, cellula doppia, vittoria e inquadratura senza ritagli.
+- [ ] Testare e bilanciare i 200 livelli (solvibilità, varietà e difficoltà); progettare progressione oltre 200 coerente con la preferenza dell'utente.
+- [ ] Ottimizzare dimensione, memoria e fluidità sui telefoni; offline completo e aggiornamenti senza perdere progressi.
+- [ ] Verificare licenze degli asset, preparare beta e pacchetto Android, poi valutare iOS. Nessuna scadenza o monetizzazione decisa.
+
+I punti non confermati restano aperti, anche se il sorgente contiene una relativa implementazione. Questo checkpoint recupera le informazioni disponibili dalle chat e dalla cronologia Git, non garantisce di aver recuperato ogni singola frase o proposta di conversazioni precedenti.
