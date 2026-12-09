@@ -1,7 +1,7 @@
 # SYNORA — Development / memoria di progetto
 
 Ultimo checkpoint: 9 dicembre 2026, dopo il test su iPhone.
-Versione del gioco: **0.10.2** (test su iPhone da eseguire).
+Versione del gioco: **0.10.3** (test su iPhone da eseguire).
 Commit di riferimento della 0.9.3 prima della correzione audio: [b2193e32](https://github.com/Diomandeee03/synora/commit/b2193e32acfe51ddb244d57776af27c16eef4095).
 Repository: [Diomandeee03/synora](https://github.com/Diomandeee03/synora), branch main.
 Build web: https://diomandeee03.github.io/synora/
@@ -72,7 +72,7 @@ Le versioni precedenti a 0.6.4 sono ricostruite dalle conversazioni; dalla 0.6.5
 Cronologia completa del codice: https://github.com/Diomandeee03/synora/commits/main/
 
 ## 7. Checkpoint e prossimi passi
-**Ripartire da 0.10.2.** Il logo e il loop originale sono confermati sul telefono; testare la nuova traccia e il ciclo audio.
+**Ripartire da 0.10.3.** Il logo e il loop originale sono confermati sul telefono; testare la nuova traccia e il ciclo audio.
 - [x] Logo corretto confermato dall'utente con screenshot della 0.9.3 (livello 37).
 - [x] Loop WAV 0.9.3 impercettibile secondo l'utente.
 - [ ] Verificare 0.9.4: attenuazione fruscio, partenza rapida dopo primo tocco, stop in background, tutti i pulsanti, volume indipendente e loop senza stacco.
@@ -126,3 +126,9 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 - Livelli 20–22 riprogettati senza muri: 20 spostamento semplice, 21 biforcazione, 22 percorso ramificato più articolato; membrane perforabili e doppio nucleo conservati negli altri livelli esistenti. Spiegazione mobile soltanto nel livello 20; tutorial iniziale preservato, istruzioni ripetitive rimosse dagli altri livelli, messaggi di esito e aiuto rimangono.
 - Audio: click UI esclusi da navigazione fra schermate, selezione livelli e impostazioni; richiedere interazione pointer reale recente; blocco effetti per 350 ms dopo ritorno in foreground; effetti flusso e musica conservati. Causa esatta del bip non confermata, prova iPhone necessaria.
 - Test: sintassi JS e risoluzione tramite aiuto di 1.000 puzzle (200 livelli × 5 seed), 27.845 mosse. Non eseguito test visivo/audio su dispositivo reale; non garantisce assenza di regressioni. Salvataggi invariati. Ripristino 0.10.1 da 658985f9. Prossimo passo: test iPhone 20–22, livello superiore, aiuto e navigazione audio prima di nuove meccaniche.
+
+## 15. Checkpoint 0.10.3 — introduzione graduale e suoni pulsanti (9 dicembre 2026)
+- Utente approva grafica 0.10.2 e conferma bip al cambio finestra scomparso su iPhone; segnala assenza dei suoni dei pulsanti. Richiede incrocio al livello 25 invece di 23 e un livello esplicativo dedicato a ogni meccanica, incluse cellule che ruotano simultaneamente.
+- Commit 6cf099da su main. Progressione: doppio nucleo e muro perforabile al 3, bivio al 4, portali al 10, gruppi sincronizzati al 15, mobile al 20, incrocio al 25. I livelli 3/4/10/15/25 riutilizzano configurazioni dimostrative del tutorial iniziale, mantenuto integralmente; il generatore non introduce portali, gruppi, incroci o mobili prima della rispettiva soglia nella campagna. Spiegazione localizzata solo al relativo livello; tutorial iniziale e messaggi Aiuto/esito preservati. Livelli già sbloccati possono cambiare disposizione, progressi salvati invariati. Nuove meccaniche future devono avere dimostrazione dedicata prima delle combinazioni.
+- Suoni: ripristinato click per pulsanti menu/impostazioni/navigazione e selezione livelli, esclusi Avvia/Riprova come richiesto in passato; solo click reale associato allo stesso pulsante premuto da pointer recente, annullato a blur, background o pointercancel. Protezione effetti involontari al ritorno mantenuta; click intenzionale non soggetto al blocco 350 ms. Traccia musicale e grafica approvata intatte. Test iPhone audio necessario.
+- Test: sintassi JS, 1000 puzzle risolti tramite Aiuto con 5 seed e 27.299 mosse; verifica presenza/assenza delle meccaniche alle soglie e 7 mappe tutorial. Non eseguito test su iPhone. Ripristino 0.10.2 da 8e4e4d0c.
