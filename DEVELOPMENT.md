@@ -1,8 +1,8 @@
 # SYNORA — Development / memoria di progetto
 
-Ultimo checkpoint: 9 dicembre 2026, ore 21:34 CET.
-Versione del gioco verificata nel sorgente: **0.9.3**.
-Ultimo commit del gioco prima di questo documento: [b2193e32](https://github.com/Diomandeee03/synora/commit/b2193e32acfe51ddb244d57776af27c16eef4095).
+Ultimo checkpoint: 9 dicembre 2026, dopo il test su iPhone.
+Versione del gioco: **0.9.4** (test su iPhone da eseguire).
+Commit di riferimento della 0.9.3 prima della correzione audio: [b2193e32](https://github.com/Diomandeee03/synora/commit/b2193e32acfe51ddb244d57776af27c16eef4095).
 Repository: [Diomandeee03/synora](https://github.com/Diomandeee03/synora), branch main.
 Build web: https://diomandeee03.github.io/synora/
 
@@ -67,13 +67,15 @@ Le versioni precedenti a 0.6.4 sono ricostruite dalle conversazioni; dalla 0.6.5
 | 0.8.9–0.9.0 | Wordmark, logo cellulare e motore musica con volume indipendente. |
 | 0.9.1–0.9.2 | Passaggio a Neural Drift, MP3 provvisorio per asset disponibile. |
 | 0.9.3 | WAV lossless in loop: b2193e32, 9 dicembre 2026. |
+| 0.9.4 | Traccia filtrata leggera, precaricamento e cache, ciclo audio e feedback pulsanti. |
 
 Cronologia completa del codice: https://github.com/Diomandeee03/synora/commits/main/
 
 ## 7. Checkpoint e prossimi passi
-**Ripartire da 0.9.3, non dalla 0.8.4 né dalla 0.9.2.** Logo e WAV risultano presenti e collegati nel codice; non occorre ricaricarli per ora.
-- [ ] Confermare sul telefono che la build pubblicata riporti 0.9.3 e il logo corretto.
-- [ ] Verificare musica alla prima interazione, volume indipendente, loop senza stacco, pausa/ripresa in background.
+**Ripartire da 0.9.4.** Il logo e il loop originale sono confermati sul telefono; testare la nuova traccia e il ciclo audio.
+- [x] Logo corretto confermato dall'utente con screenshot della 0.9.3 (livello 37).
+- [x] Loop WAV 0.9.3 impercettibile secondo l'utente.
+- [ ] Verificare 0.9.4: attenuazione fruscio, partenza rapida dopo primo tocco, stop in background, tutti i pulsanti, volume indipendente e loop senza stacco.
 - [ ] Verificare leggibilità dello sfondo lilla e continuità dell'animazione.
 - [ ] Test di regressione: tutorial, salvataggi, lucchetti, selezione livelli, tutte le cellule obbligatorie, rotazione, cellula doppia, vittoria e inquadratura senza ritagli.
 - [ ] Testare e bilanciare i 200 livelli (solvibilità, varietà e difficoltà); progettare progressione oltre 200 coerente con la preferenza dell'utente.
@@ -81,3 +83,11 @@ Cronologia completa del codice: https://github.com/Diomandeee03/synora/commits/m
 - [ ] Verificare licenze degli asset, preparare beta e pacchetto Android, poi valutare iOS. Nessuna scadenza o monetizzazione decisa.
 
 I punti non confermati restano aperti, anche se il sorgente contiene una relativa implementazione. Questo checkpoint recupera le informazioni disponibili dalle chat e dalla cronologia Git, non garantisce di aver recuperato ogni singola frase o proposta di conversazioni precedenti.
+
+## 8. Test utente 0.9.3 e correzione 0.9.4 (9 dicembre 2026)
+- Screenshot iPhone: logo visibile, menu al livello 37. Utente conferma che il punto di ripetizione del WAV non si percepisce.
+- Feedback: eliminare il fruscio di sottofondo, lasciare solo note musicali; musica parte dopo alcuni secondi e continua per alcuni secondi chiudendo l'app; effetto pressione mancante su alcuni pulsanti.
+- 0.9.4: synora-clean-loop.wav derivato dal WAV originale mediante filtro spettrale per attenuare componenti non tonali e alte frequenze; PCM mono 16 kHz, 48 s, 1.536.044 byte. Il WAV stereo originale resta intatto per recupero. Riduzione di rumore non equivale a separazione perfetta delle note; ascolto da confermare. Scelta mono per ridurre peso e ritardo di download, da valutare all'ascolto.
+- Preload all'apertura e decodifica prima del primo tocco quando possibile, cache del nuovo WAV nel service worker; il browser richiede comunque un gesto per avviare audio e un primo download lento può ancora ritardarlo. Stop esplicito, azzeramento gain, sospensione e ripresa da offset su visibilitychange/pagehide/blur/freeze e ritorno. Il sistema operativo può ritardare la consegna degli eventi; test iOS necessario.
+- Click UI separati dai suoni di flusso e rotazione, non cancellati da setup/menu; tutti i pulsanti attivi (incluso Avvia), impostazioni, legenda, controlli di selezione. Campione tap esistente con fallback oscillatore al primo tocco; nessun click per pulsanti disabilitati. Stop effetti in background.
+- Grafica, logo, livelli, tutorial e chiavi salvataggio invariati. Sintassi di tutti gli script controllata tramite compilazione JS; nessun test runtime reale su iPhone in questa sessione.
