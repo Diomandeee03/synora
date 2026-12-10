@@ -228,3 +228,5 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 - Prima build fallita (run 48478000876): setup-android@v3 tenta sdkmanager tools, pacchetto non disponibile. Rimosso step e usato SDK preinstallato del runner con verifica. Nuova build da verificare; main invariato.
 
 - Run 48478246481 fallito: SDK presente ma sdkmanager assente dal PATH (127). Workflow cerca eseguibile sotto cmdline-tools, usa percorso assoluto e installa API 35/build-tools 35.0.0. Esclusi push di sola documentazione per evitare build duplicate. Esito ancora da verificare.
+
+- Build #5 riuscita, run 48478547330, commit 351e4b4; artifact SYNORA-Android-Alpha ID 16367469852, ZIP 19.656.364 byte, scadenza 10 marzo 2027. Tutti gli step riusciti. APK debug non ancora testato su dispositivo; firma persistente e aggiornamenti remoti ancora da implementare. Main invariato.
