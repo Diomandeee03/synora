@@ -1,7 +1,7 @@
 # SYNORA — Development / memoria di progetto
 
 Ultimo checkpoint: 9 dicembre 2026, dopo il test su iPhone.
-Versione del gioco: **0.10.25** (test su iPhone da eseguire).
+Versione del gioco: **0.10.26** (test su iPhone da eseguire).
 Commit di riferimento della 0.9.3 prima della correzione audio: [b2193e32](https://github.com/Diomandeee03/synora/commit/b2193e32acfe51ddb244d57776af27c16eef4095).
 Repository: [Diomandeee03/synora](https://github.com/Diomandeee03/synora), branch main.
 Build web: https://diomandeee03.github.io/synora/
@@ -217,3 +217,6 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 
 ## 36. Checkpoint 0.10.25 — selezione livelli e rifiniture
 - Utente approva osservazioni 0.10.24, conferma Avvia più grande di Riprova. Picker con sfondo gameplay e velo scuro, safe area, titolo senza logo tagliato, pulsanti coordinati e stato corrente conservato. Livello attuale spostato nel menu pausa solo quando disponibile. Slider e select personalizzati, popup più largo e X 40px. Fit camera massimo 1.25 per ingrandire livelli compatti, margine 32px, nessuna modifica alle regole. Dieci script compilati; verifica iPhone e prestazioni ingrandimento non effettuata. Ripristino index da c57ea5a9.
+
+## 37. Checkpoint 0.10.26 — rifiniture mirate
+- Utente approva layout selezione livelli e impostazioni; niente griglia bloccati o redesign. Sfondo radice picker esteso, rimosso focus automatico volume e outline blu (focus tastiera lilla), selettore lingua interno espandibile con sei lingue e salvataggio originale. Popup brevi più stretti, interlinea maggiore. Gameplay rimuove max-height e mantiene inset, fit massimo 1.5 con margini e bounds originali. Home, pausa e gerarchia Avvia/Riprova invariati. Undici script compilati; verifica iOS fascia inferiore/superiore e scala ancora necessaria, nessun benchmark. Ripristino index da 4e05a048.
