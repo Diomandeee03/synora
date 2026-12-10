@@ -1,7 +1,7 @@
 # SYNORA — Development / memoria di progetto
 
 Ultimo checkpoint: 9 dicembre 2026, dopo il test su iPhone.
-Versione del gioco: **0.10.5** (test su iPhone da eseguire).
+Versione del gioco: **0.10.6** (test su iPhone da eseguire).
 Commit di riferimento della 0.9.3 prima della correzione audio: [b2193e32](https://github.com/Diomandeee03/synora/commit/b2193e32acfe51ddb244d57776af27c16eef4095).
 Repository: [Diomandeee03/synora](https://github.com/Diomandeee03/synora), branch main.
 Build web: https://diomandeee03.github.io/synora/
@@ -72,7 +72,7 @@ Le versioni precedenti a 0.6.4 sono ricostruite dalle conversazioni; dalla 0.6.5
 Cronologia completa del codice: https://github.com/Diomandeee03/synora/commits/main/
 
 ## 7. Checkpoint e prossimi passi
-**Ripartire da 0.10.5.** Il logo e il loop originale sono confermati sul telefono; testare la nuova traccia e il ciclo audio.
+**Ripartire da 0.10.6.** Il logo e il loop originale sono confermati sul telefono; testare la nuova traccia e il ciclo audio.
 - [x] Logo corretto confermato dall'utente con screenshot della 0.9.3 (livello 37).
 - [x] Loop WAV 0.9.3 impercettibile secondo l'utente.
 - [ ] Verificare 0.9.4: attenuazione fruscio, partenza rapida dopo primo tocco, stop in background, tutti i pulsanti, volume indipendente e loop senza stacco.
@@ -141,3 +141,9 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 - Test iPhone 0.10.4: utente non approva i portali, troppo piccoli, sgranati e distanti dalle anteprime. Scelta della seconda nuova variante (vortice nero profondo, nube irregolare e fulmini viola); richiesto inserimento nel gioco.
 - Asset esatto della variante scelta a_clean_stylized_digital_illustration_graphic_des.png (sorgente realmente GIF 439×388, 9 fotogrammi). Tutti e 9 i fotogrammi estratti, ritagliati al quadrato, ridimensionati a 384×384 senza deformazione, con maschera alpha morbida ai bordi e compressi WebP. File versionato portal-frames-105.js (commit 2a87ea31), 204780 caratteri base64 complessivi, verificati dopo lettura da GitHub. Non è una texture nativa 512×512; preservata la risoluzione disponibile senza inventare dettaglio. Integrazione db71a597: interpolazione fra i nove frame a 190 ms per fotogramma, ordine inverso per OUT, particelle dinamiche indipendenti in aspirazione/espulsione, indicatore luminoso OUT orientabile; texture più grande e silhouette non ruotata dal comando di direzione. Fallback grafica originale in caso di asset non caricato. Cache offline del nuovo asset. Grafica delle altre cellule, gameplay e audio invariati.
 - Test: compilazione degli script, verifica identità del codice di generazione e risoluzione rispetto alla 0.10.4, 1000 puzzle risolti con 5 seed. Test visivo/decodifica, fluidità e leggibilità su iPhone ancora da effettuare; nessuna affermazione di FPS misurati. Ripristino versione precedente da ee8de758. Prossimo passo: test tutorial 3/7 e livello 10, approvazione portali prima di nuove meccaniche.
+
+## 18. Checkpoint 0.10.6 — audio e rifinitura portali (10 dicembre 2026)
+- Feedback utente 0.10.5: distorsione e bip intermittenti durante frequenti cambi finestra; rifinire vortici senza cambiare texture.
+- Commit 4ff4d3c5: un unico AudioContext condiviso da musica ed effetti con gain separati; eliminati suspend/resume concorrenti ai cambi di focus, stop e mute degli effetti al background, invalidazione richieste obsolete, blocco effetti non pronti o in ritardo, soppressione recupero suoni di flusso dopo interruzione. Musica riparte dalla posizione memorizzata con debounce 220 ms e fade-in 180 ms; una sola richiesta resume in corso. Click intenzionali mantenuti, Avvia/Riprova senza click come approvato. Possibile mancato effetto al primo gesto se il contesto è ancora sospeso; autoplay iOS resta subordinato alle restrizioni della piattaforma. Causa hardware/browser del bip non dimostrata; verifica iPhone indispensabile.
+- Portali: stessi nove frame 384px; lieve pulsazione e secondo strato soffuso per la nube, 17 particelle più visibili invece di 12, chevron di uscita più leggibile. Nessuna modifica alle altre cellule.
+- Verificati sintassi JS, identità codice gameplay e 1000 puzzle risolti con 5 seed. Test audio e resa grafica su iPhone ancora da effettuare. Ripristino 0.10.5 da db71a597; asset e cache mantenuti.
