@@ -224,3 +224,5 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 
 ## 38. Android Alpha — preparazione 0.11.0
 - Branch android-alpha da 0c69c409 (0.10.26), main invariato. Workflow Android Alpha APK (9d33fb5c) genera progetto Capacitor 7.4.4 con asset locali e APK debug tramite GitHub Actions, Node 22 e Java 21. ID sperimentale com.synora.neuralflow. Nessun aggiornamento remoto implementato; firma debug del runner non persistente, quindi aggiornamenti APK in-place non garantiti. Prima build e test Android ancora da verificare; nessun run visibile al primo controllo. Verificare audio, offline, safe area, salvataggi e prestazioni prima di integrare aggiornamenti remoti con verifica integrità e rollback. Versione web resta 0.10.26.
+
+- Prima build fallita (run 48478000876): setup-android@v3 tenta sdkmanager tools, pacchetto non disponibile. Rimosso step e usato SDK preinstallato del runner con verifica. Nuova build da verificare; main invariato.
