@@ -1,7 +1,7 @@
 # SYNORA — Development / memoria di progetto
 
 Ultimo checkpoint: 9 dicembre 2026, dopo il test su iPhone.
-Versione del gioco: **0.10.22** (test su iPhone da eseguire).
+Versione del gioco: **0.10.23** (test su iPhone da eseguire).
 Commit di riferimento della 0.9.3 prima della correzione audio: [b2193e32](https://github.com/Diomandeee03/synora/commit/b2193e32acfe51ddb244d57776af27c16eef4095).
 Repository: [Diomandeee03/synora](https://github.com/Diomandeee03/synora), branch main.
 Build web: https://diomandeee03.github.io/synora/
@@ -208,3 +208,6 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 
 ## 33. Checkpoint 0.10.22 — safe area gameplay
 - Utente riferisce fluidità apparentemente buona in 0.10.21; screenshot tutorial mostra HUD sotto status bar, fascia inferiore e testo poco leggibile. Gameplay esteso a viewport, artwork e hitbox HUD traslati insieme sotto safe-area superiore, area status bar con gradiente coordinato, padding inferiore sicuro e messaggi con pannello scuro e testo bianco. Home e ottimizzazioni invariati. Nove script compilati; verifica iPhone ancora necessaria, nessun benchmark FPS. Ripristino index da 7badd539.
+
+## 34. Checkpoint 0.10.23 — popup istruzioni
+- Istruzioni tutorial e livelli introduttivi in dialog centrale con X, una volta per fase durante la sessione gameplay; aiuti, errore generazione e catena incompleta in popup su evento. Nessun popup vittoria per non interrompere animazione e avanzamento automatico. Testo inferiore nascosto, campo libero; reset stesso livello non ripete istruzioni, ritorno menu azzera deduplica. Dieci script compilati, test runtime iPhone non eseguito. Safe area e ottimizzazioni mantenute. Ripristino index da 6df85cd7.
