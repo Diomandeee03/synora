@@ -230,3 +230,6 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 - Run 48478246481 fallito: SDK presente ma sdkmanager assente dal PATH (127). Workflow cerca eseguibile sotto cmdline-tools, usa percorso assoluto e installa API 35/build-tools 35.0.0. Esclusi push di sola documentazione per evitare build duplicate. Esito ancora da verificare.
 
 - Build #5 riuscita, run 48478547330, commit 351e4b4; artifact SYNORA-Android-Alpha ID 16367469852, ZIP 19.656.364 byte, scadenza 10 marzo 2027. Tutti gli step riusciti. APK debug non ancora testato su dispositivo; firma persistente e aggiornamenti remoti ancora da implementare. Main invariato.
+
+## 39. Android 0.11.1 — primo intervento
+- Feedback dispositivo: lag, cellule sfocate, tutorial finale piccolo, aiuto deformato, flash vecchio menu. Commit ed1fa7ec: main nascosto fino a fine inizializzazione, DPR canvas/sprite fino a 2.5 considerando zoom, rendering limitato circa 30 fps, margini fit tutorial 7 ridotti, hitbox aiuto quadrata 44–58 px, ambientScene duplicato nascosto in gameplay. Nessun asset cancellato: dipendenze da verificare. Test dispositivo, benchmark, firma persistente e aggiornamenti remoti ancora pendenti. Main invariato.
