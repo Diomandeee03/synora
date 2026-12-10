@@ -200,3 +200,5 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 
 ## 31. Checkpoint 0.10.20 — dettagli finali
 - Utente accetta controlli 0.10.19 ma segnala fascia superiore iOS e alone aiuto. Rimosso alone e animazione aggiuntivi, luminosità localizzata sull'icona; home elimina layer ambientale ridondante, sfondo radice trasparente, tema status bar coordinato come fallback. Meta black-translucent già presente; iOS può mantenere impostazione installazione precedente e non consentire estensione via CSS. Test dispositivo necessario; prestazioni rinviate, nessuna modifica meccaniche. Ripristino index da 94129df7.
+
+- Verifica utente su iPhone: icona aiuto approvata; fascia superiore risolta dopo nuova aggiunta della PWA alla schermata Home. Grafica 0.10.20 approvata. Prossimo obiettivo 0.10.21: ottimizzazione prestazioni senza regressioni visive.
