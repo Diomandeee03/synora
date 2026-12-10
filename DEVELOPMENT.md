@@ -1,7 +1,7 @@
 # SYNORA — Development / memoria di progetto
 
 Ultimo checkpoint: 9 dicembre 2026, dopo il test su iPhone.
-Versione del gioco: **0.10.6** (test su iPhone da eseguire).
+Versione del gioco: **0.10.7** (test su iPhone da eseguire).
 Commit di riferimento della 0.9.3 prima della correzione audio: [b2193e32](https://github.com/Diomandeee03/synora/commit/b2193e32acfe51ddb244d57776af27c16eef4095).
 Repository: [Diomandeee03/synora](https://github.com/Diomandeee03/synora), branch main.
 Build web: https://diomandeee03.github.io/synora/
@@ -72,7 +72,7 @@ Le versioni precedenti a 0.6.4 sono ricostruite dalle conversazioni; dalla 0.6.5
 Cronologia completa del codice: https://github.com/Diomandeee03/synora/commits/main/
 
 ## 7. Checkpoint e prossimi passi
-**Ripartire da 0.10.6.** Il logo e il loop originale sono confermati sul telefono; testare la nuova traccia e il ciclo audio.
+**Ripartire da 0.10.7.** Il logo e il loop originale sono confermati sul telefono; testare la nuova traccia e il ciclo audio.
 - [x] Logo corretto confermato dall'utente con screenshot della 0.9.3 (livello 37).
 - [x] Loop WAV 0.9.3 impercettibile secondo l'utente.
 - [ ] Verificare 0.9.4: attenuazione fruscio, partenza rapida dopo primo tocco, stop in background, tutti i pulsanti, volume indipendente e loop senza stacco.
@@ -147,3 +147,9 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 - Commit 4ff4d3c5: un unico AudioContext condiviso da musica ed effetti con gain separati; eliminati suspend/resume concorrenti ai cambi di focus, stop e mute degli effetti al background, invalidazione richieste obsolete, blocco effetti non pronti o in ritardo, soppressione recupero suoni di flusso dopo interruzione. Musica riparte dalla posizione memorizzata con debounce 220 ms e fade-in 180 ms; una sola richiesta resume in corso. Click intenzionali mantenuti, Avvia/Riprova senza click come approvato. Possibile mancato effetto al primo gesto se il contesto è ancora sospeso; autoplay iOS resta subordinato alle restrizioni della piattaforma. Causa hardware/browser del bip non dimostrata; verifica iPhone indispensabile.
 - Portali: stessi nove frame 384px; lieve pulsazione e secondo strato soffuso per la nube, 17 particelle più visibili invece di 12, chevron di uscita più leggibile. Nessuna modifica alle altre cellule.
 - Verificati sintassi JS, identità codice gameplay e 1000 puzzle risolti con 5 seed. Test audio e resa grafica su iPhone ancora da effettuare. Ripristino 0.10.5 da db71a597; asset e cache mantenuti.
+
+## 19. Checkpoint 0.10.7 — rotazione completa e recupero audio (10 dicembre 2026)
+- Test utente 0.10.6: bip al primo cambio ripetuto di finestra, poi perdita audio persistente anche dopo riavvio; richiesta rotazione intero vortice.
+- Commit 79e24371: rotazione continua dell'intera texture e nube, particelle solidali con ulteriore moto radiale, verso opposto IN/OUT, indicatore OUT indipendente. Dimensioni e asset invariati.
+- Audio: richieste resume non più bloccate indefinitamente da promise pendente; retry ogni 1100 ms in primo piano, nuovo tentativo su gesto, touchend se necessario, gestione statechange e riattivazione anche quando active era già true. Stop retry in background. Traccia, volumi, effetti e salvataggi invariati. Non ricrea un contesto definitivamente chiuso; causa del bip non dimostrata e recupero iOS da verificare.
+- Test: compilazione dei cinque blocchi script (quelli non vuoti); nessun test runtime iPhone o nuova simulazione puzzle. Pubblicato su main; deployment Pages non verificato. Ripristino da 4ff4d3c5.
