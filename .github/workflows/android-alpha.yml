@@ -2,6 +2,8 @@ name: Android Alpha APK
 on:
   push:
     branches: [android-alpha]
+    paths-ignore:
+      - 'DEVELOPMENT.md'
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,7 +23,10 @@ jobs:
         run: |
           echo "$ANDROID_HOME"
           test -d "$ANDROID_HOME"
-          sdkmanager --list_installed
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -path '*/bin/sdkmanager' | sort -V | tail -n 1)"
+          test -x "$SDKMANAGER"
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --list_installed
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-35" "build-tools;35.0.0"
       - name: Prepare web assets
         run: |
           mkdir -p android-alpha-build/www
