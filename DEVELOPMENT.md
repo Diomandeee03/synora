@@ -1,7 +1,7 @@
 # SYNORA — Development / memoria di progetto
 
 Ultimo checkpoint: 9 dicembre 2026, dopo il test su iPhone.
-Versione del gioco: **0.10.18** (test su iPhone da eseguire).
+Versione del gioco: **0.10.19** (test su iPhone da eseguire).
 Commit di riferimento della 0.9.3 prima della correzione audio: [b2193e32](https://github.com/Diomandeee03/synora/commit/b2193e32acfe51ddb244d57776af27c16eef4095).
 Repository: [Diomandeee03/synora](https://github.com/Diomandeee03/synora), branch main.
 Build web: https://diomandeee03.github.io/synora/
@@ -194,3 +194,6 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 
 ## 29. Checkpoint 0.10.18 — sfondo gameplay approvato
 - Asset synora-gameplay-018.webp caricato dall'utente (976d6d08), integrato in f0221318. Immagine originale a schermo intero, senza cellule giocabili incorporate, lieve pulsazione luminosa CSS, numero dinamico sovrapposto alla scritta originale, hitbox pausa e aiuto sopra le icone. Pausa apre menu modale con Riprendi, Impostazioni e Menu; non sospende la propagazione già avviata. Aiuto mantiene soglie precedenti. Avvia/Riprova, cellule, audio, salvataggi e selettore invariati. Asset precedenti conservati. Possibile lieve deformazione verticale e visibilità della maschera del numero; test iPhone, sintassi complessiva e deployment non verificati. Ottimizzazione fluidità dopo approvazione integrazione, come richiesto. Ripristino index da eefc5141.
+
+## 30. Checkpoint 0.10.19 — controlli e home
+- Screenshot iPhone confermano sfondo e HUD dinamico 0.10.18; utente chiede home fino alla barra di stato, nuovi Avvia/Riprova, menu pausa coordinato e aiuto riconoscibile. Commit 94129df7: meta iOS black-translucent e sfondo radice, pulsanti organici CSS più compatti, dialog pausa viola, aiuto attenuato quando disabilitato e alone azzurro pulsante quando disponibile (rispetta reduced motion). Soglie aiuto, cellule, audio, livelli e logica invariati. Pausa resta menu, non sospende flusso. Resa CSS da approvare, iOS potrebbe richiedere riaggiunta PWA per meta status bar; test runtime e deployment non verificati. Ottimizzazione rinviata. Ripristino index da f0221318.
