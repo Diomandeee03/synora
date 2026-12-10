@@ -1,0 +1,42 @@
+name: Android Alpha APK
+on:
+  push:
+    branches: [android-alpha]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: Prepare web assets
+        run: |
+          mkdir -p android-alpha-build/www
+          git ls-files -z | while IFS= read -r -d '' f; do
+            case "$f" in
+              *.html|*.js|*.webmanifest|*.webp|*.png|*.wav|*.mp4|*.css) cp --parents "$f" android-alpha-build/www/ ;;
+            esac
+          done
+          cd android-alpha-build
+          npm init -y
+          npm install --save-exact @capacitor/core@7.4.4 @capacitor/cli@7.4.4 @capacitor/android@7.4.4
+          printf '%s\n' '{"appId":"com.synora.neuralflow","appName":"SYNORA","webDir":"www"}' > capacitor.config.json
+          npx cap add android
+          npx cap sync android
+      - name: Build debug APK
+        working-directory: android-alpha-build/android
+        run: bash gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SYNORA-Android-Alpha
+          path: android-alpha-build/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
