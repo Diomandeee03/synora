@@ -1,7 +1,7 @@
 # SYNORA — Development / memoria di progetto
 
 Ultimo checkpoint: 9 dicembre 2026, dopo il test su iPhone.
-Versione del gioco: **0.10.7** (test su iPhone da eseguire).
+Versione del gioco: **0.10.17** (test su iPhone da eseguire).
 Commit di riferimento della 0.9.3 prima della correzione audio: [b2193e32](https://github.com/Diomandeee03/synora/commit/b2193e32acfe51ddb244d57776af27c16eef4095).
 Repository: [Diomandeee03/synora](https://github.com/Diomandeee03/synora), branch main.
 Build web: https://diomandeee03.github.io/synora/
@@ -188,3 +188,6 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 
 ## 27. Checkpoint 0.10.16 — menu a schermo intero
 - Screenshot iPhone 0.10.15 mostra bande scure sopra e sotto. 5f58aa87: menu esteso a 100vw × 100dvh, immagine e hitbox scalate insieme, sfondo ambientale di sicurezza con stessa texture. Scelta: lieve deformazione verticale anziché ritaglio laterale del logo. Animazione e gameplay invariati. Cinque script compilati; verifica iPhone e area status bar iOS ancora necessaria.
+
+## 28. Checkpoint 0.10.17 — rifinitura UI
+- Utente accetta grafica attuale e chiede pulsanti gameplay e selezione livelli prima dell'ottimizzazione fluidità. Commit eefc5141: pulsanti organici CSS, campo trasparente, aiuto sempre visibile a destra ma disabilitato fino alle soglie esistenti, impostazioni conservate accanto. Selettore include livello corrente, distingue precedenti completati con punto turchese, mantiene paginazione e progressi. Menu principale, cellule, audio e regole invariati. CSS approssima il concept; test visivo e runtime iPhone non eseguiti. Fluidità segnalata peggiorata, causa non misurata; ottimizzazione rinviata alla prossima versione su richiesta utente. Ripristino index da 5f58aa87.
