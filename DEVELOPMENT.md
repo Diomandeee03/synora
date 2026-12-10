@@ -1,7 +1,7 @@
 # SYNORA — Development / memoria di progetto
 
 Ultimo checkpoint: 9 dicembre 2026, dopo il test su iPhone.
-Versione del gioco: **0.10.21** (test su iPhone da eseguire).
+Versione del gioco: **0.10.22** (test su iPhone da eseguire).
 Commit di riferimento della 0.9.3 prima della correzione audio: [b2193e32](https://github.com/Diomandeee03/synora/commit/b2193e32acfe51ddb244d57776af27c16eef4095).
 Repository: [Diomandeee03/synora](https://github.com/Diomandeee03/synora), branch main.
 Build web: https://diomandeee03.github.io/synora/
@@ -205,3 +205,6 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 
 ## 32. Checkpoint 0.10.21 — Performance Update, fase 1
 - Commit 7badd539: rendering canvas sospeso fuori gameplay e a documento nascosto, ripresa via observer; unificato loop audio effetti e rendering; cache sprite luminosi idle e flusso (64), cache cellule con espulsione singola anziché svuotamento totale; indicizzazione ordine propagazione e collegamenti per run, lookup muri e portali; destinazioni mobili calcolate una volta per render; aggiornamento aiuto solo al cambio disponibilità. Grafica, risoluzione canvas, tempi, asset e regole mantenuti; glow rasterizzato può differire marginalmente. Nove script compilati con successo; nessun benchmark FPS o test runtime iPhone disponibile. Verificare rotazioni rapide, livelli grandi, portali, condotti, audio vittoria, ritorno da menu e background. Target 60 FPS, 120 se supportato, non garantito. Ripristino index da 3802c2f5.
+
+## 33. Checkpoint 0.10.22 — safe area gameplay
+- Utente riferisce fluidità apparentemente buona in 0.10.21; screenshot tutorial mostra HUD sotto status bar, fascia inferiore e testo poco leggibile. Gameplay esteso a viewport, artwork e hitbox HUD traslati insieme sotto safe-area superiore, area status bar con gradiente coordinato, padding inferiore sicuro e messaggi con pannello scuro e testo bianco. Home e ottimizzazioni invariati. Nove script compilati; verifica iPhone ancora necessaria, nessun benchmark FPS. Ripristino index da 7badd539.
