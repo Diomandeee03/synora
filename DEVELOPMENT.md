@@ -162,3 +162,7 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 - Test: decodifica reale dei nove frame, centro nero opaco e angolo trasparente, compilazione loader, service worker e quattro script inline. Nessun test runtime iPhone, prestazioni o verifica deployment Pages. Verificare tutorial 3/7 e livello 10; ripristino index da 79e24371 se necessario.
 
 - Test utente iPhone 0.10.8: aspetto del portale approvato, particelle non approvate. Proposta 0.10.9 da validare: sostituire pallini aggiuntivi con scie viola sottili e sfumate, mantenendo direzioni IN/OUT, texture, dimensioni, rotazione e audio. Nessuna modifica al codice.
+
+## 21. Checkpoint 0.10.9 — scie energetiche (10 dicembre 2026)
+- Utente approva prova con scie; se non convincono, eliminare tutti gli effetti particellari aggiuntivi e lasciare il vortice.
+- Commit 11b02a35: sostituiti 11 pallini con 6 scie curve viola, sottili, sfumate e rastremate, moto radiale IN/OUT opposto. Texture, rotazione, dimensioni, indicatore OUT, audio, gameplay e cache invariati. Verificata identità del sorgente fuori dal blocco modificato e dal titolo versione; compilati quattro script inline. Test visivo e prestazioni iPhone e deployment Pages non verificati. Ripristino index da c19a030b.
