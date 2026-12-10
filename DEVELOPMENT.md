@@ -1,7 +1,7 @@
 # SYNORA — Development / memoria di progetto
 
 Ultimo checkpoint: 9 dicembre 2026, dopo il test su iPhone.
-Versione del gioco: **0.10.17** (test su iPhone da eseguire).
+Versione del gioco: **0.10.18** (test su iPhone da eseguire).
 Commit di riferimento della 0.9.3 prima della correzione audio: [b2193e32](https://github.com/Diomandeee03/synora/commit/b2193e32acfe51ddb244d57776af27c16eef4095).
 Repository: [Diomandeee03/synora](https://github.com/Diomandeee03/synora), branch main.
 Build web: https://diomandeee03.github.io/synora/
@@ -191,3 +191,6 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 
 ## 28. Checkpoint 0.10.17 — rifinitura UI
 - Utente accetta grafica attuale e chiede pulsanti gameplay e selezione livelli prima dell'ottimizzazione fluidità. Commit eefc5141: pulsanti organici CSS, campo trasparente, aiuto sempre visibile a destra ma disabilitato fino alle soglie esistenti, impostazioni conservate accanto. Selettore include livello corrente, distingue precedenti completati con punto turchese, mantiene paginazione e progressi. Menu principale, cellule, audio e regole invariati. CSS approssima il concept; test visivo e runtime iPhone non eseguiti. Fluidità segnalata peggiorata, causa non misurata; ottimizzazione rinviata alla prossima versione su richiesta utente. Ripristino index da 5f58aa87.
+
+## 29. Checkpoint 0.10.18 — sfondo gameplay approvato
+- Asset synora-gameplay-018.webp caricato dall'utente (976d6d08), integrato in f0221318. Immagine originale a schermo intero, senza cellule giocabili incorporate, lieve pulsazione luminosa CSS, numero dinamico sovrapposto alla scritta originale, hitbox pausa e aiuto sopra le icone. Pausa apre menu modale con Riprendi, Impostazioni e Menu; non sospende la propagazione già avviata. Aiuto mantiene soglie precedenti. Avvia/Riprova, cellule, audio, salvataggi e selettore invariati. Asset precedenti conservati. Possibile lieve deformazione verticale e visibilità della maschera del numero; test iPhone, sintassi complessiva e deployment non verificati. Ottimizzazione fluidità dopo approvazione integrazione, come richiesto. Ripristino index da eefc5141.
