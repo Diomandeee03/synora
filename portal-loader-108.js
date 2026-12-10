@@ -1,0 +1,15 @@
+function decodePortalGIF(b){
+let p=6;const u=()=>b[p++],w=()=>u()|u()<<8,W=w(),H=w(),flags=u();u();u();
+const palette=n=>{let a=b.slice(p,p+3*n);p+=3*n;return a},global=flags&128?palette(2<<(flags&7)):null;
+const blocks=()=>{let a=[];for(let n;(n=u());){if(p+n>b.length)throw Error('GIF truncated');for(let j=0;j<n;j++)a.push(u())}return a};
+let frames=[],screen=new Uint8ClampedArray(W*H*4),transparent=-1,disposal=0,previous=null;
+while(p<b.length){let tag=u();if(tag===59)break;if(tag===33){let label=u();if(label===249){if(u()!==4)throw Error('GCE');let g=u();w();let tr=u();transparent=g&1?tr:-1;disposal=(g>>2)&7;u()}else blocks();continue}if(tag!==44)throw Error('GIF block '+tag);
+if(previous){let {x,y,iw,ih,mode,saved}=previous;if(mode===2){for(let j=y;j<y+ih;j++)screen.fill(0,(j*W+x)*4,(j*W+x+iw)*4)}else if(mode===3)screen=saved}
+let x=w(),y=w(),iw=w(),ih=w(),fl=u(),pal=fl&128?palette(2<<(fl&7)):global,min=u(),data=blocks(),clear=1<<min,end=clear+1,dict=[],bits=min+1,next=end+1,bit=0,old=null,out=[];
+const reset=()=>{dict=Array.from({length:clear},(_,i)=>[i]);bits=min+1;next=end+1;old=null};reset();
+while(bit+bits<=data.length*8){let code=0;for(let j=0;j<bits;j++,bit++)code|=((data[bit>>3]>>(bit&7))&1)<<j;if(code===clear){reset();continue}if(code===end)break;let entry=dict[code]||(code===next&&old?old.concat(old[0]):null);if(!entry)throw Error('GIF LZW');for(let v of entry)out.push(v);if(old&&next<4096){dict[next++]=old.concat(entry[0]);if(next==1<<bits&&bits<12)bits++}old=entry}
+if(out.length!==iw*ih)throw Error('GIF pixel count '+out.length);let saved=disposal===3?screen.slice():null,rows=[];if(fl&64){for(let [start,step] of [[0,8],[4,8],[2,4],[1,2]])for(let j=start;j<ih;j+=step)rows.push(j)}else for(let j=0;j<ih;j++)rows.push(j);
+for(let j=0;j<ih;j++)for(let k=0;k<iw;k++){let v=out[j*iw+k];if(v===transparent)continue;let q=((y+rows[j])*W+x+k)*4;screen[q]=pal[v*3];screen[q+1]=pal[v*3+1];screen[q+2]=pal[v*3+2];screen[q+3]=255}
+frames.push(screen.slice());previous={x,y,iw,ih,mode:disposal,saved};transparent=-1;disposal=0;
+}return {W,H,frames}}
+window.SYNORA_PORTAL_CANVASES=[];fetch('./synora-portal-108.gif.png').then(r=>{if(!r.ok)throw Error('portal asset');return r.arrayBuffer()}).then(buf=>{const {W,H,frames}=decodePortalGIF(new Uint8Array(buf));const side=Math.min(W,H);const canvases=frames.map(pixels=>{let raw=document.createElement('canvas');raw.width=W;raw.height=H;raw.getContext('2d').putImageData(new ImageData(pixels,W,H),0,0);let c=document.createElement('canvas');c.width=c.height=side;let ctx=c.getContext('2d');ctx.drawImage(raw,(W-side)/2,(H-side)/2,side,side,0,0,side,side);ctx.globalCompositeOperation='destination-in';let g=ctx.createRadialGradient(side/2,side/2,side*.36,side/2,side/2,side*.5);g.addColorStop(0,'white');g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(0,0,side,side);return c});window.SYNORA_PORTAL_CANVASES.push(...canvases)}).catch(e=>console.warn('Portal asset fallback',e));
