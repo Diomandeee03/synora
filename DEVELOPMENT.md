@@ -220,3 +220,7 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 
 ## 37. Checkpoint 0.10.26 — rifiniture mirate
 - Utente approva layout selezione livelli e impostazioni; niente griglia bloccati o redesign. Sfondo radice picker esteso, rimosso focus automatico volume e outline blu (focus tastiera lilla), selettore lingua interno espandibile con sei lingue e salvataggio originale. Popup brevi più stretti, interlinea maggiore. Gameplay rimuove max-height e mantiene inset, fit massimo 1.5 con margini e bounds originali. Home, pausa e gerarchia Avvia/Riprova invariati. Undici script compilati; verifica iOS fascia inferiore/superiore e scala ancora necessaria, nessun benchmark. Ripristino index da 4e05a048.
+
+
+## 38. Android Alpha — preparazione 0.11.0
+- Branch android-alpha da 0c69c409 (0.10.26), main invariato. Workflow Android Alpha APK (9d33fb5c) genera progetto Capacitor 7.4.4 con asset locali e APK debug tramite GitHub Actions, Node 22 e Java 21. ID sperimentale com.synora.neuralflow. Nessun aggiornamento remoto implementato; firma debug del runner non persistente, quindi aggiornamenti APK in-place non garantiti. Prima build e test Android ancora da verificare; nessun run visibile al primo controllo. Verificare audio, offline, safe area, salvataggi e prestazioni prima di integrare aggiornamenti remoti con verifica integrità e rollback. Versione web resta 0.10.26.
