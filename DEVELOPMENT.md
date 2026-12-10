@@ -174,3 +174,6 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 
 ## 23. Checkpoint 0.10.11 — integrazione visiva condotti
 - Feedback utente: condotti troppo trasparenti, sembrano distaccati dalle cellule. Commit 95692469: opacità membrana aumentata da circa 40–67% a 87–94%, colori più corposi, estremità allargate e curvatura ridotta per continuità visiva. Filamenti, impulsi, colori funzionali, portali, audio e gameplay invariati. Quattro script inline compilati; identità fuori dal blocco e titolo verificata. Resa iPhone e deployment Pages non verificati. Ripristino index da a72563d6.
+
+## 24. Checkpoint 0.10.12 — ottimizzazione rendering
+- Utente accetta sostanzialmente i condotti 0.10.11 ma segnala cali FPS percepiti, non misurati. Commit 91ac2d6f: cache limitata a 96 sprite di cellule con ombra precalcolata, riuso riferimenti SVG della geometria, calcolo bersagli mobili una volta per frame, precalcolo campioni di forma dei condotti, skip rendering in background. Nessuna riduzione intenzionale di risoluzione, numero di filamenti o scie, audio e gameplay invariati. Possibili lievi differenze nel glow precalcolato e costo iniziale della cache. Quattro script inline compilati; FPS, resa e deployment Pages non verificati. Ripristino index da 95692469.
