@@ -185,3 +185,6 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 
 ## 26. Checkpoint 0.10.14–0.10.15
 - 0.10.14 (1de23802): menu SVG procedurale, respinto dall'utente, che richiede grafica originale esatta. 0.10.15 (73f3c683): asset originale synora-menu-015.webp caricato dall'utente (69aaa095), usato come scena intera con quattro controlli reali sovrapposti, proporzioni preservate, lieve pulsazione luminosa 9 s. Logo incluso nell'immagine. Quarto pulsante Tutorial anziché Crediti per preservare onboarding obbligatorio; impostazioni accessibili dal terzo. HUD 0.10.13 mantenuto, aiuto in header, niente vite o nuovi controlli inferiori. Gameplay grafica originale non ancora integrata, cellule e audio invariati. Cinque script compilati; verifica visiva iPhone, allineamento e deployment Pages ancora necessari.
+
+## 27. Checkpoint 0.10.16 — menu a schermo intero
+- Screenshot iPhone 0.10.15 mostra bande scure sopra e sotto. 5f58aa87: menu esteso a 100vw × 100dvh, immagine e hitbox scalate insieme, sfondo ambientale di sicurezza con stessa texture. Scelta: lieve deformazione verticale anziché ritaglio laterale del logo. Animazione e gameplay invariati. Cinque script compilati; verifica iPhone e area status bar iOS ancora necessaria.
