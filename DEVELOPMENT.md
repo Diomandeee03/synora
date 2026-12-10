@@ -1,7 +1,7 @@
 # SYNORA — Development / memoria di progetto
 
 Ultimo checkpoint: 9 dicembre 2026, dopo il test su iPhone.
-Versione del gioco: **0.10.19** (test su iPhone da eseguire).
+Versione del gioco: **0.10.20** (test su iPhone da eseguire).
 Commit di riferimento della 0.9.3 prima della correzione audio: [b2193e32](https://github.com/Diomandeee03/synora/commit/b2193e32acfe51ddb244d57776af27c16eef4095).
 Repository: [Diomandeee03/synora](https://github.com/Diomandeee03/synora), branch main.
 Build web: https://diomandeee03.github.io/synora/
@@ -197,3 +197,6 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 
 ## 30. Checkpoint 0.10.19 — controlli e home
 - Screenshot iPhone confermano sfondo e HUD dinamico 0.10.18; utente chiede home fino alla barra di stato, nuovi Avvia/Riprova, menu pausa coordinato e aiuto riconoscibile. Commit 94129df7: meta iOS black-translucent e sfondo radice, pulsanti organici CSS più compatti, dialog pausa viola, aiuto attenuato quando disabilitato e alone azzurro pulsante quando disponibile (rispetta reduced motion). Soglie aiuto, cellule, audio, livelli e logica invariati. Pausa resta menu, non sospende flusso. Resa CSS da approvare, iOS potrebbe richiedere riaggiunta PWA per meta status bar; test runtime e deployment non verificati. Ottimizzazione rinviata. Ripristino index da f0221318.
+
+## 31. Checkpoint 0.10.20 — dettagli finali
+- Utente accetta controlli 0.10.19 ma segnala fascia superiore iOS e alone aiuto. Rimosso alone e animazione aggiuntivi, luminosità localizzata sull'icona; home elimina layer ambientale ridondante, sfondo radice trasparente, tema status bar coordinato come fallback. Meta black-translucent già presente; iOS può mantenere impostazione installazione precedente e non consentire estensione via CSS. Test dispositivo necessario; prestazioni rinviate, nessuna modifica meccaniche. Ripristino index da 94129df7.
