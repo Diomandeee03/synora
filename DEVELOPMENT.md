@@ -220,3 +220,9 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 
 ## 37. Checkpoint 0.10.26 — rifiniture mirate
 - Utente approva layout selezione livelli e impostazioni; niente griglia bloccati o redesign. Sfondo radice picker esteso, rimosso focus automatico volume e outline blu (focus tastiera lilla), selettore lingua interno espandibile con sei lingue e salvataggio originale. Popup brevi più stretti, interlinea maggiore. Gameplay rimuove max-height e mantiene inset, fit massimo 1.5 con margini e bounds originali. Home, pausa e gerarchia Avvia/Riprova invariati. Undici script compilati; verifica iOS fascia inferiore/superiore e scala ancora necessaria, nessun benchmark. Ripristino index da 4e05a048.
+
+## 0.11.0 · Revisione su revision/synora-0.11
+
+Base conservata su main al commit 0c69c40 (0.10.26). Prima degli interventi sono stati catturati menu, impostazioni, tutorial, selezione, pausa e mappe in Chromium mobile. I file in src separano il codice attivo dagli stili storici. Le texture e i cinque suoni incorporati sono estratti dai dati originali. I nove fotogrammi del portale derivano dal decoder originale con la sua maschera radiale. Outfit è locale e accompagnato da OFL.
+
+Il generatore continua a produrre la stessa geometria per ciascun seme. Solo i nuovi profili ricevono una quota di frecce semplici già orientate che decresce per fascia. Le coppie, gli spostamenti, le lezioni e i livelli di introduzione restano integri. Eseguire `node tests/campaign.cjs` per simulare 3.000 partite con mosse legali inclusi i profili storici e controllare i casi limite.
