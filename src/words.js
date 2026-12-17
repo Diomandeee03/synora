@@ -273,3 +273,22 @@ const lessons = {
 function w(i) {
   return (words[lang] || words.en)[i];
 }
+const labels={
+it:['Mosse','Record','Annulla','Riprendi','Pausa','Prosegui','Nuovo record','Tutte le reti collegate','Ingrandisci','Ricentra','Rete','Tocca la cellula viola per orientarla verso quella dorata.','Il flusso entra in IN. Ruota OUT verso il nodo dorato.','Parti dal verde e raggiungi tutti i nodi dorati passando per ogni cellula.'],
+en:['Moves','Best','Undo','Resume','Paused','Continue','New best','All networks linked','Zoom in','Fit to screen','Network','Tap the purple cell to point it at the gold one.','Flow enters IN. Turn OUT toward the gold node.','Go from green to every gold node using all cells.'],
+es:['Movimientos','Récord','Deshacer','Continuar','Pausa','Siguiente','Nuevo récord','Todas las redes conectadas','Ampliar','Centrar','Red','Toca la célula morada para orientarla hacia la dorada.','El flujo entra por IN. Gira OUT hacia el nodo dorado.','Conecta el verde a todos los nodos dorados usando cada célula.'],
+fr:['Coups','Record','Annuler','Reprendre','Pause','Continuer','Nouveau record','Tous les réseaux reliés','Agrandir','Recentrer','Réseau','Touche la cellule violette pour la tourner vers la dorée.','Le flux entre par IN. Oriente OUT vers le nœud doré.','Relie le vert à tous les nœuds dorés en utilisant chaque cellule.'],
+de:['Züge','Rekord','Zurück','Fortsetzen','Pause','Weiter','Neuer Rekord','Alle Netze verbunden','Vergrößern','Zentrieren','Netz','Tippe auf die violette Zelle, bis sie zur goldenen zeigt.','Der Strom fließt durch IN. Drehe OUT zum goldenen Ziel.','Verbinde Grün mit allen goldenen Zielen und nutze jede Zelle.'],
+pt:['Movimentos','Recorde','Desfazer','Continuar','Pausa','Avançar','Novo recorde','Todas as redes ligadas','Ampliar','Centrar','Rede','Toca na célula roxa para a virar para a dourada.','O fluxo entra em IN. Roda OUT na direção do nó dourado.','Liga o verde a todos os nós dourados, usando cada célula.']
+}
+function ui(i){return labels[lang][i]}
+function tutorial(){
+ const k=training?lessonStep:mechanicLessons[level]
+ if(!training&&level===20)return mobileHint()
+ if(!training&&level===1)return ui(13)
+ if(!k)return ''
+ if(k===1)return ui(11)
+ if(k===3)return ui(12)
+ if(k===7)return lt(2)+' '+ui(13)
+ return lessons[lang][[0,3,4,1,2,5][k-1]]
+}

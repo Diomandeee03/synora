@@ -102,7 +102,7 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 ## 11. Roadmap gameplay verso 200 livelli (9 dicembre 2026)
 - Utente accetta di rimandare la verifica dell'autoplay a Android nativo; congelare il motore audio 0.9.6 salvo regressioni.
 - Feedback: gameplay attuale troppo basico. Direzione approvata: introdurre meccaniche gradualmente, con difficoltà crescente dovuta al ragionamento e non soltanto al numero di cellule. Per ora sviluppare e bilanciare fino al livello 200, conservando idee per il futuro oltre 200.
-- Roadmap proposta: 0.10.0 cellule mobili; 0.10.1 interruttori/barriere; 0.10.2 sorgenti multiple; 0.10.3 fusione energetica; 0.10.4 energia multicolore (filtri e convertitori); 0.11.0 integrazione e bilanciamento. Le singole regole e soglie restano da validare.
+- Roadmap proposta: 0.10.0 cellule mobili; 0.10.1 interruttori/barriere; 0.10.2 sorgenti multiple; 0.10.3 fusione energetica; 0.10.4 energia multicolore (filtri e convertitori); 0.12.0 integrazione e bilanciamento. Le singole regole e soglie restano da validare.
 - Progressione a onde: dimostrazione semplice della nuova regola, esercizio, combinazioni con regole precedenti, sfida speciale ogni dieci livelli, breve recupero. Fasce indicative: 1–10 basi, 11–25 prime combinazioni, 26–50 nuove meccaniche, 51–100 interazioni, 101–200 puzzle avanzati. Evitare tutorial iniziale sovraccarico; introdurre nuove regole nel corso del gioco. Mantenere tutte le cellule obbligatorie, assenza di timer/vite, leggibilità mobile, progressi salvati e meccaniche già approvate.
 - Idee da conservare per espansioni future (non implementate né assegnate definitivamente): cellule mutanti, memoria, inibitrici, speculari, unidirezionali, attivazioni sequenziali e mappe dinamiche più complesse; progressione oltre 200. Evitare di esaurire tutte le idee nei primi 200 livelli.
 - Prossimo passo: progettare e prototipare cellule mobili, con indicazione visiva e livelli dimostrativi; verificare solvibilità e compatibilità dei salvataggi prima di integrare nel generatore. Nessun cambiamento al codice in questo checkpoint.
@@ -221,8 +221,14 @@ Ripartire da 0.9.5, commit 2b159123. Utente approva la traccia pulita; segnala a
 ## 37. Checkpoint 0.10.26 — rifiniture mirate
 - Utente approva layout selezione livelli e impostazioni; niente griglia bloccati o redesign. Sfondo radice picker esteso, rimosso focus automatico volume e outline blu (focus tastiera lilla), selettore lingua interno espandibile con sei lingue e salvataggio originale. Popup brevi più stretti, interlinea maggiore. Gameplay rimuove max-height e mantiene inset, fit massimo 1.5 con margini e bounds originali. Home, pausa e gerarchia Avvia/Riprova invariati. Undici script compilati; verifica iOS fascia inferiore/superiore e scala ancora necessaria, nessun benchmark. Ripristino index da 4e05a048.
 
-## 0.11.0 · Revisione su revision/synora-0.11
+## 0.12.0 · Revisione su revision/synora-0.12
 
 Base conservata su main al commit 0c69c40 (0.10.26). Prima degli interventi sono stati catturati menu, impostazioni, tutorial, selezione, pausa e mappe in Chromium mobile. I file in src separano il codice attivo dagli stili storici. Le texture e i cinque suoni incorporati sono estratti dai dati originali. I nove fotogrammi del portale derivano dal decoder originale con la sua maschera radiale. Outfit è locale e accompagnato da OFL.
 
 Il generatore continua a produrre la stessa geometria per ciascun seme. Solo i nuovi profili ricevono una quota di frecce semplici già orientate che decresce per fascia. Le coppie, gli spostamenti, le lezioni e i livelli di introduzione restano integri. Eseguire `node tests/campaign.cjs` per simulare 3.000 partite con mosse legali inclusi i profili storici e controllare i casi limite.
+
+### Secondo checkpoint
+
+L'altro ramo sperimentale android-alpha a e1ca8d1 è conservato. Lì 0.11.1 usava un wrapper Capacitor generato in Actions con firma debug non persistente, ID com.synora.neuralflow. La revisione usa 0.12.0 e it.synora.neuralflow per convivere con l'alpha. Riutilizza la stessa applicazione web in una WebView senza permessi, con origine HTTPS locale, file consentiti nell'APK e nessun bridge JavaScript. Le aree dati di queste installazioni restano distinte.
+
+Ora il completamento lascia la rete visibile e registra subito lo sblocco. Le mosse del livello corrente e del tutorial vengono riprodotte e validate al rientro. Il tasto indietro chiude in ordine impostazioni e pausa. Lo zoom è disponibile sotto 48 px CSS di passo, il trascinamento è vincolato e l'impulso riporta al quadro completo. La camera usa ora lo stesso sistema di coordinate del canvas anche per indicatori e particelle. Primo avvio APK eseguito in emulatore API 28. Verifiche e limitazioni nel rapporto TESTING.md.

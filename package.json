@@ -1,0 +1,1 @@
+{"name":"synora-neural-flow","private":true,"version":"0.12.0","scripts":{"test":"node tests/campaign.cjs","build":"bash android/build.sh"},"devDependencies":{"esbuild":"0.28.2"}}
