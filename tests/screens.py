@@ -25,6 +25,8 @@ with sync_playwright() as pw:
   ev=p.evaluate
   def snap(name,ms=650):
    p.wait_for_timeout(ms)
+   p.wait_for_function('''()=>getComputedStyle(document.querySelector('main > section:not([hidden])')).opacity==='1' && (game.hidden || (bioCanvas.width>250 && getComputedStyle(bioCanvas).opacity==='1' && art.arrow.naturalWidth))''')
+   p.wait_for_timeout(175)
    p.screenshot(path=str(out/(engine+'-'+name+'.png')))
   def level(i):
    ev('i=>{level=i;start()}',i)
