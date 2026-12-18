@@ -36,6 +36,13 @@ public final class SynoraActivity extends Activity {
         immerse();
         game = new WebView(this);
         game.setBackgroundColor(0xff100721);
+        // Legacy Chromium compositors can drop a transformed 2D canvas.
+        // Leave the modern WebView GPU path intact.
+        android.content.pm.PackageInfo engine = WebView.getCurrentWebViewPackage();
+        if (engine != null && engine.versionName != null
+                && engine.versionName.matches("^(?:[1-6][0-9]|7[0-4])\\..*")) {
+            game.setLayerType(View.LAYER_TYPE_SOFTWARE, null);
+        }
         game.setOverScrollMode(View.OVER_SCROLL_NEVER);
         game.setOnLongClickListener(view -> true);
         game.setHapticFeedbackEnabled(false);
@@ -47,6 +54,14 @@ public final class SynoraActivity extends Activity {
         settings.setSupportZoom(false);
         settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
         final AssetManager files = getAssets();
+        game.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onConsoleMessage(ConsoleMessage msg) {
+                if (msg.messageLevel() == ConsoleMessage.MessageLevel.ERROR) {
+                    android.util.Log.e("Synora", msg.sourceId() + " " + msg.lineNumber() + " " + msg.message());
+                }
+                return true;
+            }
+        });
         game.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 return true;

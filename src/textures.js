@@ -14,7 +14,7 @@ const art = Object.fromEntries(
     wall: "assets/wall.png",
   }).map(([k, src]) => {
     let i = new Image();
-    i.src = src;
+    i.src = services.cosmetics.texture(k,src);
     return [k, i];
   }),
 );

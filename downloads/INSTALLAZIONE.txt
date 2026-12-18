@@ -1,0 +1,16 @@
+SYNORA 0.12.0 per Android
+
+1. Estrai SYNORA-0.12.0.apk sul computer.
+2. Sblocca il telefono e collegalo al computer con il cavo USB.
+3. Nelle opzioni USB del telefono scegli Trasferimento file.
+4. Copia SYNORA-0.12.0.apk in Download sul telefono.
+5. Apri il file dal gestore file del telefono e scegli Installa.
+   Se necessario consenti temporaneamente a quel gestore di installare app.
+
+Puoi lasciare installata la vecchia alpha. Le due app conservano progressi
+separati. Il pacchetto della nuova versione è it.synora.neuralflow.
+Non è necessario un collegamento Internet per giocare su Android.
+
+Su iPhone usa Safari e apri il collegamento seguente. Potrebbe essere
+necessario accedere all'account proprietario.
+https://synora-neural-flow-012.scentedlark4.chatgpt.site

@@ -345,7 +345,7 @@ document.addEventListener("freeze", silenceEffects);
     buffer = null,
     source = null,
     loading = null,
-    started = true,
+    started = false,
     localMode = false,
     active = !document.hidden,
     offset = 0,
@@ -532,8 +532,7 @@ document.addEventListener("freeze", silenceEffects);
       if (started) resumeMusic();
     }, 220);
   }
-  preload();
-  resumeMusic();
+  // Start loading music at the first user gesture. Avoid autoplay retries on the splash screen.
   document.addEventListener("pointerdown", unlock, { capture: true });
   document.addEventListener(
     "touchend",
